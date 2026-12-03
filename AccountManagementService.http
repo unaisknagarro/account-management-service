@@ -1,0 +1,41 @@
+@AccountManagementService_HostAddress = http://localhost:5134
+@CustomerId = 00000000-0000-0000-0000-000000000001
+@AccountId = 00000000-0000-0000-0000-000000000002
+
+POST {{AccountManagementService_HostAddress}}/api/accounts/deposit
+Content-Type: application/json
+
+{
+  "customer": {
+    "id": "{{CustomerId}}",
+    "name": "Jordan Lee",
+    "email": "jordan.lee@example.com",
+    "phone": "+1-555-0100"
+  },
+  "amount": 100.00
+}
+
+###
+
+POST {{AccountManagementService_HostAddress}}/api/accounts/{{AccountId}}/withdraw
+Content-Type: application/json
+
+{
+  "customer": {
+    "id": "{{CustomerId}}",
+    "name": "Jordan Lee",
+    "email": "jordan.lee@example.com",
+    "phone": "+1-555-0100"
+  },
+  "amount": 25.00
+}
+
+###
+
+GET {{AccountManagementService_HostAddress}}/api/accounts/{{AccountId}}
+Accept: application/json
+
+###
+
+DELETE {{AccountManagementService_HostAddress}}/api/accounts/{{AccountId}}
+
